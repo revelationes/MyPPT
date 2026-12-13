@@ -13,25 +13,29 @@ function loadjscssfile(filename, filetype){
     if (typeof fileref!="undefined")
         document.getElementsByTagName("head")[0].appendChild(fileref)
 }
+// Footer
 window.addEventListener("load", function() {
 	revealDiv = document.querySelector("body div.reveal")
 	footer = document.getElementById("schauderhaft-footer");
 	revealDiv.appendChild(footer);
 } );
 window.addEventListener("load", function() {
-	date = new Date();
-	var months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-	var days = ["Minggu","Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-	var tanggal = days[date.getDay()] + ", "+ date.getDate() +" "+ months[date.getMonth()] +" "+ date.getFullYear();
-	document.getElementById("tgl").innerHTML = tanggal;
-} );
+    const date = new Date();
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const tanggal = days[date.getDay()] + ", " + date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear();
 
+    document.querySelectorAll(".tgl").forEach(function(el) {
+        el.textContent = tanggal;
+    });
+});
+
+// 
 window.addEventListener("load", function() {
 	loadjscssfile("js/canvas.js", "js");
 	loadjscssfile("https://cdn.jsdelivr.net/npm/reveal.js@latest/dist/reset.css", "css");
 	loadjscssfile("https://cdn.jsdelivr.net/npm/reveal.js@latest/dist/reveal.css", "css"); 
 	loadjscssfile("https://cdn.jsdelivr.net/npm/reveal.js@latest/dist/theme/night.css", "css");
-	loadjscssfile("dist/custom.css", "css");
 	loadjscssfile("https://cdn.jsdelivr.net/npm/reveal.js@latest/plugin/highlight/monokai.css", "css");
 	// Initializing Reveal
 	Reveal.initialize({
