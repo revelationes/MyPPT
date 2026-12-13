@@ -891,6 +891,6 @@ a .circle:hover {
   height: 27px;
 }
 #ihs-button:hover {
-  content: url("../resources/images/IHSh.png");
+  content: url("../resources/images/ihsh.png");
   cursor: pointer;
 }
