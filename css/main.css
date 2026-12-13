@@ -69,6 +69,7 @@ h6 {
 	font-style: normal;
 	text-rendering: optimizeLegibility;
 	margin: 18px 0 15px;
+	text-align: center;
 }
 
 h1 a,
@@ -100,6 +101,7 @@ h3 {
 h4 {
 	font-size: 17px;
 	line-height: 30px;
+	text-align: center;
 }
 
 h5 {
@@ -243,13 +245,13 @@ hr {
 --------------------------------------------------------------------- */
 ul,
 ol {
-	margin-top: 15px;
-	margin-bottom: 15px;
+	margin-top: 5px;
+	margin-bottom: 5px;
 }
 
 ul {
 	list-style: disc;
-	margin-left: 17px;
+	margin-left: 5px;
 }
 
 dl {
@@ -573,17 +575,16 @@ main .logo-row {
 /* ========================================= */	
 	
 #kepala {
-	max-height:100px;
+	max-height:5%;
 	margin: 0;
 	width:100%;
-	height:100px;
 	background: #000;
 }
 #tengah {
-	max-height:1000px;
+	max-height:100%;
 	margin: 0;
 	width:100%;
-	height:1000px;
+	height:100%;
 	background: #000;
 }
 /*#pusat {
@@ -602,13 +603,18 @@ main .logo-row {
   to {height: 0%; width: 0%;}
 */
 #kiri {
-
-
+	margin-left:10px;
+	font-size:20px;
 	float: left;
 	opacity: 1;
 	filter: alpha(opacity=50);
 	-webkit-animation: tutup 0s ease 0s;
 	animation: tutup 0s ease 0s;
+	padding: 5px;
+}
+#kiri a{
+  font: 10px/24px "montserrat-regular", sans-serif;
+
 }
 iframe {
 	width:100%;
@@ -616,8 +622,10 @@ iframe {
 
 
 }
+#tubuh {width: 100%;}
 #kanan {
-	height:91.6666666667%;
+	width: 100%;
+	height:100%;
 	position: fixed;
 	background-color: transparent;
 	float: left;
@@ -654,4 +662,235 @@ iframe {
 }
 .bg-1 { 
     
+}
+/***/
+:root {
+  --sidebar-collapsed-width: 40px;
+  --active-bg-color: #88e788;
+  --hover-bg-color: #00c04b;
+  --white-color: #fafafb;
+  --background-color: #17171e;
+  --grey-color: #b5b5be;
+  --dark-grey-color: #292932;
+}
+
+
+/* -----------------------------------
+    Sidebar and content layout
+
+
+body {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: auto 1fr;
+}
+*/
+body.overlapSidebar {
+  grid-template-columns: var(--sidebar-collapsed-width) 1fr;
+}
+
+
+/* -----------------------------------
+    Sidebar
+*/
+
+.sidebar {
+  width: var(--sidebar-collapsed-width);
+  font-size: 36px;
+  transition: 0.5s ease;
+  padding-top: 9px;
+  background-color: #2C2A29;
+  color: var(--grey-color);
+  border-right: 0px solid #e6e6e6;
+  white-space: nowrap;
+  overflow-x: hidden;
+  z-index: 1;
+}
+
+.sidebar>ul {
+  padding: 5px;
+}
+
+
+/* -----------------------------------
+    Sidebar logo image and logo text
+*/
+
+#nav-logo,
+#logo-text {
+  transition: 1s ease;
+
+}
+
+#logo-image-container {
+  display: flex;
+}
+
+#nav-logo {
+  width: 30px;
+  margin-left: 15px;
+}
+
+#logo-text-container {
+  margin-left: 0px;
+  display: none;
+}
+
+#logo-text {
+  font-size: 18px;
+  margin-block-start: 0em;
+}
+
+
+/* -----------------------------------
+    Sidebar list item
+*/
+
+.sidebar .list-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  border: 0px solid transparent;
+  border-radius: 100px;
+  margin-bottom: 0px;
+
+}
+
+.sidebar .list-item:hover {
+  background-color: transparent;
+}
+
+.sidebar .list-item i {
+  font-size: 1.2rem;
+  padding: 10px 10px;
+  border-radius: 60px;
+}
+
+.sidebar .list-item.active i {
+  background-color: var(--active-bg-color);
+}
+
+.sidebar .list-item p {
+  display: none;
+  font-size: 14px;
+  margin-top: 15px !important;
+  margin-block-start: 0.2em;
+}
+
+
+/* -----------------------------------
+    Sidebar expanded styles.
+    The following CSS rules override style
+    settings previously set.
+*/
+
+.sidebar.expand {
+  width: 130px;
+}
+
+.sidebar.expand #nav-logo {
+  width: 120px;
+  height: 160px;
+  fill:#006400;
+  background-color: #d5b60a;
+}
+
+.sidebar.expand #logo-text-container,
+.sidebar.expand .list-item p {
+  display: block;
+}
+
+.sidebar.expand .list-item {
+  padding-left: 0px;
+  margin-bottom: 4px;
+}
+
+.sidebar.expand .list-item.active {
+  background-color: var(--active-bg-color);
+}
+
+.sidebar.expand .list-item.active i {
+  background-color: unset;
+}
+
+
+/* -----------------------------------
+    Main content
+*/
+
+#main {
+  padding: 16px;
+}
+
+.body-text {
+  height: 100%;
+  width: 100%;
+  margin-left: 250px;
+  padding-top: 1px;
+  padding-left: 25px;
+}
+a .calendar-text { 
+  margin-left: -2.5px;
+  font: 10px/20px "montserrat-bold", sans-serif;
+  color:var(--white-color); 
+}
+a .circle { 
+  color:var(--white-color); 
+  font-family: "Font Awesome 6 Pro";
+  font-size: 20px;
+  text-decoration: none;
+}
+a .circle:hover { 
+  background-color: transparent;
+}
+.tooltiptext {
+  visibility: hidden;
+  background-color: var(--grey-color);
+  color: var(--dark-grey-color);
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: fixed ;
+  z-index: 1;
+  left: 2.4rem;
+  font: 10px/20px "Roboto", sans-serif;
+  white-space: normal;
+  max-width: 100px;
+  word-wrap: break-word;
+}
+
+.tultip:hover .tooltiptext {
+  visibility: visible;
+}
+.dropdown-content {
+  display: none;
+}
+.show {display: block;}
+.dropbtn {
+  border: none;
+  cursor: pointer;
+  color:transparent:
+}
+#jb-button {
+  width: 30px;
+  height: 40px;
+  padding: 0px;
+}
+#jb-button svg {
+  width: 27px;
+  height: 36px;
+}
+#ihs-button {
+  width: 30px;
+  height: 30px;
+  padding: 0px;
+}
+#ihs-button svg {
+  width: 27px;
+  height: 27px;
+}
+#ihs-button:hover {
+  content: url("../resources/images/IHSh.png");
+  cursor: pointer;
 }
